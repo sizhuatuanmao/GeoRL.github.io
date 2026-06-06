@@ -1,0 +1,145 @@
+{
+  "project": {
+    "name": "GeoRL",
+    "subtitle": "Geometry-Grounded Reinforcement Learning for Safe Quadruped Navigation",
+    "deck": "将可解释的几何距离、活跃边与支持向量嵌入强化学习策略，在复杂室内环境中实现更安全、更高效的四足机器人导航。",
+    "venue": "Research project · 2026",
+    "year": "2026",
+    "contact": "",
+    "footerTagline": "Geometry-aware autonomy for robots that move in the real world."
+  },
+  "authors": [
+    {
+      "name": "GeoRL Research Team",
+      "url": ""
+    },
+    {
+      "name": "Robotics & Autonomous Learning Lab",
+      "url": ""
+    }
+  ],
+  "links": {
+    "paper": "",
+    "code": "",
+    "video": "",
+    "dataset": "",
+    "supplement": ""
+  },
+  "abstract": "四足机器人在密集障碍与狭窄通道中的导航，需要策略同时理解环境点云和机器人自身几何。GeoRL 在强化学习策略前引入冻结的几何表示层：DUNE v2 估计点到机器人凸体的距离与活跃边，支持特征模块将最近距离、方向、风险和通道状态压缩为固定 67 维观察量。几何层保持可解释与稳定，策略仅学习目标导向的速度控制，从而在不牺牲实时性的前提下提高安全决策质量，并支持从轻量二维课程平滑迁移到高保真四足机器人仿真。",
+  "contributions": [
+    {
+      "index": "C1",
+      "title": "Geometry-grounded observation",
+      "body": "把点云到机器人凸体的距离、活跃边和支持方向显式纳入策略状态。"
+    },
+    {
+      "index": "C2",
+      "title": "Frozen geometry, learned policy",
+      "body": "冻结 DUNE v2 几何层，隔离表示误差与策略学习，保持模块可检验性。"
+    },
+    {
+      "index": "C3",
+      "title": "Stable curriculum interface",
+      "body": "从 Stage 1 到真实机器人后端保持 [vx, vy, wz] 动作和固定 67D 观察接口。"
+    }
+  ],
+  "method": {
+    "intro": "GeoRL 将几何推理置于策略网络之前。点云先经过活跃边与距离估计，再汇聚为稳定的 Top-K 支持特征；强化学习策略只需在结构化、低维的风险表征上输出机体速度命令。",
+    "stages": [
+      {
+        "number": "01",
+        "title": "Point cloud",
+        "body": "LiDAR / depth observations in the robot body frame.",
+        "meta": "N × 2 / N × 3"
+      },
+      {
+        "number": "02",
+        "title": "DUNE v2 geometry",
+        "body": "Distance, active edge and dual-feasible support estimation.",
+        "meta": "Frozen model"
+      },
+      {
+        "number": "03",
+        "title": "Support features",
+        "body": "Balanced Top-K risk, narrow-passage and trapped-state encoding.",
+        "meta": "67D observation"
+      },
+      {
+        "number": "04",
+        "title": "RL navigation policy",
+        "body": "Goal-directed body-frame velocity commands for the quadruped.",
+        "meta": "[vx, vy, wz]"
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "value": "~2",
+      "unit": "cm",
+      "label": "distance MAE",
+      "detail": "with one-step KKT refinement"
+    },
+    {
+      "value": "<0.1",
+      "unit": "%",
+      "label": "feasibility violation",
+      "detail": "target rate"
+    },
+    {
+      "value": "0.4",
+      "unit": "ms",
+      "label": "1K-point latency",
+      "detail": "engineering estimate"
+    },
+    {
+      "value": "67",
+      "unit": "D",
+      "label": "policy observation",
+      "detail": "stable across stages"
+    }
+  ],
+  "results": [
+    {
+      "metric": "Distance MAE",
+      "baseline": "~10 cm",
+      "ours": "~2 cm",
+      "change": "5× lower"
+    },
+    {
+      "metric": "Dual variable μ MAE",
+      "baseline": "~0.10",
+      "ours": "~0.02",
+      "change": "5× lower"
+    },
+    {
+      "metric": "Feasibility violation",
+      "baseline": "~5%",
+      "ours": "<0.1%",
+      "change": ">50× lower"
+    },
+    {
+      "metric": "Latency / 1K points",
+      "baseline": "0.2 ms",
+      "ours": "0.4 ms",
+      "change": "+0.2 ms"
+    }
+  ],
+  "resultNote": "严谨性说明：以上数值来自当前工程改进文档中的预期指标，并非已发表论文的最终实验结果。公开页面上线前，请用正式评测表中的可复现数据替换。",
+  "gallery": [
+    {
+      "src": "./assets/images/go2-collision-baseline.png",
+      "alt": "Go2 原始碰撞模型在 RViz 中的可视化",
+      "label": "Robot model",
+      "title": "Baseline collision representation",
+      "caption": "原始腿部碰撞体表示，用于对照几何安全边界。"
+    },
+    {
+      "src": "./assets/images/go2-collision-amended.png",
+      "alt": "Go2 改进碰撞模型在 RViz 中的可视化",
+      "label": "Robot model",
+      "title": "Amended collision representation",
+      "caption": "修正后的碰撞体布局，使足端和机体边界更适合几何距离建模。"
+    }
+  ],
+  "bibtex": "@article{georl2026,\n  title   = {GeoRL: Geometry-Grounded Reinforcement Learning for Safe Quadruped Navigation},\n  author  = {GeoRL Research Team},\n  journal = {Manuscript in preparation},\n  year    = {2026}\n}"
+}

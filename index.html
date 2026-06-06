@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2efe8" />
+    <meta
+      name="description"
+      content="GeoRL: Geometry-Grounded Reinforcement Learning for Safe Quadruped Navigation."
+    />
+    <meta name="project-data-url" content="./data/project.json" />
+    <title>GeoRL | Geometry-Grounded Reinforcement Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-header" id="top">
+      <a class="wordmark" href="#top" aria-label="GeoRL 首页">
+        <span class="wordmark-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span>GeoRL</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主要导航">
+        <a href="#overview">概览</a>
+        <a href="#method">方法</a>
+        <a href="#results">结果</a>
+        <a href="#media">媒体</a>
+        <a href="#citation">引用</a>
+      </nav>
+      <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileNav">
+        <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="sr-only">打开导航</span>
+      </button>
+      <nav class="mobile-nav" id="mobileNav" aria-label="移动端导航">
+        <a href="#overview">概览</a>
+        <a href="#method">方法</a>
+        <a href="#results">结果</a>
+        <a href="#media">媒体</a>
+        <a href="#citation">引用</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="projectTitle">
+        <canvas id="heroCanvas" aria-label="GeoRL 几何导航交互示意图"></canvas>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <p class="venue-line" id="venueLine">Research project · 2026</p>
+            <h1 id="projectTitle">GeoRL</h1>
+            <p class="hero-subtitle" id="projectSubtitle">
+              Geometry-Grounded Reinforcement Learning for Safe Quadruped Navigation
+            </p>
+            <p class="hero-deck" id="projectDeck">
+              将可解释的几何距离、活跃边与支持向量嵌入强化学习策略，在复杂室内环境中实现更安全、更高效的四足机器人导航。
+            </p>
+            <div class="authors" id="authors"></div>
+            <div class="hero-actions" id="heroActions" aria-label="项目资源"></div>
+          </div>
+
+          <div class="hero-readout reveal" aria-label="实时几何读数">
+            <p>Live geometry field</p>
+            <dl>
+              <div>
+                <dt>min. clearance</dt>
+                <dd id="clearanceReadout">0.42 m</dd>
+              </div>
+              <div>
+                <dt>active supports</dt>
+                <dd id="supportReadout">08</dd>
+              </div>
+              <div>
+                <dt>policy stage</dt>
+                <dd>04 / 05</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#overview">
+          <span>Explore the work</span>
+          <i aria-hidden="true"></i>
+        </a>
+      </section>
+
+      <section class="overview section-band" id="overview" aria-labelledby="overviewTitle">
+        <div class="section-index">
+          <span>01</span>
+          <p>Research overview</p>
+        </div>
+        <div class="overview-body">
+          <div class="section-heading reveal">
+            <p class="kicker">Problem & contribution</p>
+            <h2 id="overviewTitle">让策略不仅“看见”障碍物，<br />还理解它与机器人几何体的关系。</h2>
+          </div>
+          <div class="abstract-grid">
+            <div class="abstract-copy reveal">
+              <h3>Abstract</h3>
+              <p id="abstractText"></p>
+            </div>
+            <dl class="contribution-list" id="contributions"></dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="method section-band dark-band" id="method" aria-labelledby="methodTitle">
+        <div class="section-index">
+          <span>02</span>
+          <p>Method</p>
+        </div>
+        <div class="method-body">
+          <div class="section-heading reveal">
+            <p class="kicker">Geometry before policy</p>
+            <h2 id="methodTitle">冻结几何层，专注学习导航决策。</h2>
+            <p id="methodIntro"></p>
+          </div>
+
+          <div class="pipeline" id="pipeline" aria-label="GeoRL 方法流程"></div>
+
+          <div class="method-figure reveal">
+            <div class="figure-stage">
+              <canvas id="methodCanvas" aria-label="活跃边和支持向量示意图"></canvas>
+              <div class="figure-legend" aria-hidden="true">
+                <span><i class="legend-point"></i>LiDAR points</span>
+                <span><i class="legend-edge"></i>Active edge</span>
+                <span><i class="legend-vector"></i>Support vector</span>
+              </div>
+            </div>
+            <div class="figure-caption">
+              <span>Fig. 1</span>
+              <p>
+                几何层为点云中的高风险点分配最近机器人边，并将距离、方向与风险编码为固定维度观察量。
+                图中移动指针可检查局部支持关系。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results section-band" id="results" aria-labelledby="resultsTitle">
+        <div class="section-index">
+          <span>03</span>
+          <p>Results</p>
+        </div>
+        <div class="results-body">
+          <div class="section-heading reveal">
+            <p class="kicker">Preliminary engineering targets</p>
+            <h2 id="resultsTitle">以厘米级几何精度，服务百赫兹级闭环控制。</h2>
+          </div>
+
+          <div class="metric-strip" id="metricStrip"></div>
+
+          <div class="result-table-wrap reveal">
+            <table>
+              <caption>GeoRL 几何模块与原版 DUNE 的阶段性对比</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Original DUNE</th>
+                  <th scope="col">GeoRL / DUNE v2</th>
+                  <th scope="col">Change</th>
+                </tr>
+              </thead>
+              <tbody id="resultRows"></tbody>
+            </table>
+            <p class="result-note" id="resultNote"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="media section-band" id="media" aria-labelledby="mediaTitle">
+        <div class="section-index">
+          <span>04</span>
+          <p>Media</p>
+        </div>
+        <div class="media-body">
+          <div class="section-heading reveal">
+            <p class="kicker">See the system in motion</p>
+            <h2 id="mediaTitle">从几何感知，到闭环导航。</h2>
+          </div>
+
+          <div class="video-frame reveal" id="videoMount">
+            <div class="video-placeholder">
+              <span class="play-mark" aria-hidden="true"></span>
+              <p>GeoRL project film</p>
+              <small>Video coming soon</small>
+            </div>
+          </div>
+
+          <div class="gallery" id="gallery"></div>
+        </div>
+      </section>
+
+      <section class="resources section-band dark-band" id="citation" aria-labelledby="citationTitle">
+        <div class="section-index">
+          <span>05</span>
+          <p>Open resources</p>
+        </div>
+        <div class="resources-body">
+          <div class="section-heading reveal">
+            <p class="kicker">Code, paper & citation</p>
+            <h2 id="citationTitle">复现、检验，再继续向前。</h2>
+          </div>
+
+          <div class="resource-links" id="resourceLinks"></div>
+
+          <div class="citation-block reveal">
+            <div class="citation-head">
+              <div>
+                <span>BibTeX</span>
+                <p>Recommended citation</p>
+              </div>
+              <button class="copy-button" id="copyCitation" type="button">
+                <span aria-hidden="true">⧉</span>
+                <span>复制</span>
+              </button>
+            </div>
+            <pre><code id="bibtex"></code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <a class="wordmark footer-mark" href="#top">
+          <span class="wordmark-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>GeoRL</span>
+        </a>
+        <p id="footerTagline">Geometry-aware autonomy for robots that move in the real world.</p>
+      </div>
+      <div class="footer-meta">
+        <a id="contactLink" href="#" hidden>Contact</a>
+        <span id="footerYear">2026</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">引用已复制</div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
